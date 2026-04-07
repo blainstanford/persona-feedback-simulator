@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- Persona Feedback Simulator — single-page shell; assets in public/ -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persona Feedback Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>Persona Feedback Simulator</h1>
+        <p class="app-subtitle">
+          Stress-test your product ideas with AI-powered debate
+        </p>
+      </header>
+
+      <div class="layout-grid">
+        <aside id="history-section" class="history-panel" aria-label="Simulation history">
+          <h2 class="history-title">Recent Simulations</h2>
+          <div id="history-list" class="history-list"></div>
+          <button type="button" id="clear-history-btn" class="clear-history-btn">
+            Clear History
+          </button>
+        </aside>
+
+        <main class="main-panel">
+      <form id="simulation-form" novalidate>
+        <section class="form-section" aria-labelledby="product-idea-heading">
+          <label class="field-label" for="product-idea" id="product-idea-heading"
+            >Describe your product idea</label
+          >
+          <textarea
+            id="product-idea"
+            name="product-idea"
+            rows="6"
+            placeholder="Enter your product concept... What problem does it solve? Who is it for?"
+          ></textarea>
+        </section>
+
+        <section class="form-section personas-section" aria-labelledby="personas-heading">
+          <h2 id="personas-heading" class="section-heading">Customize Your Personas</h2>
+          <p class="instruction">
+            Define 5 different user perspectives to debate your idea
+          </p>
+
+          <div id="personas-container" class="personas-grid">
+            <article class="persona-card">
+              <h3 class="persona-card__label">Persona 1</h3>
+              <div class="persona-card__fields">
+                <label class="persona-field">
+                  <span class="persona-field__hint">Name</span>
+                  <input
+                    type="text"
+                    id="persona-1-name"
+                    name="persona-1-name"
+                    placeholder="e.g., Sarah, Tech Early Adopter"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Role / Background</span>
+                  <input
+                    type="text"
+                    id="persona-1-role"
+                    name="persona-1-role"
+                    placeholder="e.g., Busy parent, Small business owner"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Key Concern</span>
+                  <input
+                    type="text"
+                    id="persona-1-concern"
+                    name="persona-1-concern"
+                    placeholder="e.g., Price sensitivity, Privacy worries"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+            </article>
+
+            <article class="persona-card">
+              <h3 class="persona-card__label">Persona 2</h3>
+              <div class="persona-card__fields">
+                <label class="persona-field">
+                  <span class="persona-field__hint">Name</span>
+                  <input
+                    type="text"
+                    id="persona-2-name"
+                    name="persona-2-name"
+                    placeholder="e.g., Marcus, Enterprise Buyer"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Role / Background</span>
+                  <input
+                    type="text"
+                    id="persona-2-role"
+                    name="persona-2-role"
+                    placeholder="e.g., Busy parent, Small business owner"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Key Concern</span>
+                  <input
+                    type="text"
+                    id="persona-2-concern"
+                    name="persona-2-concern"
+                    placeholder="e.g., Price sensitivity, Privacy worries"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+            </article>
+
+            <article class="persona-card">
+              <h3 class="persona-card__label">Persona 3</h3>
+              <div class="persona-card__fields">
+                <label class="persona-field">
+                  <span class="persona-field__hint">Name</span>
+                  <input
+                    type="text"
+                    id="persona-3-name"
+                    name="persona-3-name"
+                    placeholder="e.g., Priya, Budget-Conscious Shopper"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Role / Background</span>
+                  <input
+                    type="text"
+                    id="persona-3-role"
+                    name="persona-3-role"
+                    placeholder="e.g., Busy parent, Small business owner"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Key Concern</span>
+                  <input
+                    type="text"
+                    id="persona-3-concern"
+                    name="persona-3-concern"
+                    placeholder="e.g., Price sensitivity, Privacy worries"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+            </article>
+
+            <article class="persona-card">
+              <h3 class="persona-card__label">Persona 4</h3>
+              <div class="persona-card__fields">
+                <label class="persona-field">
+                  <span class="persona-field__hint">Name</span>
+                  <input
+                    type="text"
+                    id="persona-4-name"
+                    name="persona-4-name"
+                    placeholder="e.g., James, Risk-Averse Professional"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Role / Background</span>
+                  <input
+                    type="text"
+                    id="persona-4-role"
+                    name="persona-4-role"
+                    placeholder="e.g., Busy parent, Small business owner"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Key Concern</span>
+                  <input
+                    type="text"
+                    id="persona-4-concern"
+                    name="persona-4-concern"
+                    placeholder="e.g., Price sensitivity, Privacy worries"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+            </article>
+
+            <article class="persona-card">
+              <h3 class="persona-card__label">Persona 5</h3>
+              <div class="persona-card__fields">
+                <label class="persona-field">
+                  <span class="persona-field__hint">Name</span>
+                  <input
+                    type="text"
+                    id="persona-5-name"
+                    name="persona-5-name"
+                    placeholder="e.g., Alex, Skeptical Power User"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Role / Background</span>
+                  <input
+                    type="text"
+                    id="persona-5-role"
+                    name="persona-5-role"
+                    placeholder="e.g., Busy parent, Small business owner"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="persona-field">
+                  <span class="persona-field__hint">Key Concern</span>
+                  <input
+                    type="text"
+                    id="persona-5-concern"
+                    name="persona-5-concern"
+                    placeholder="e.g., Price sensitivity, Privacy worries"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" id="run-simulation">Run Simulation</button>
+        </div>
+      </form>
+
+      <p
+        id="inline-form-error"
+        class="inline-form-error hidden"
+        role="alert"
+        aria-live="assertive"
+      ></p>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+      <button type="button" id="retry-button" class="retry-button hidden">
+        Try Again
+      </button>
+
+      <section id="output-section" class="output-section hidden" aria-hidden="true">
+        <div id="debate-container" class="output-block"></div>
+        <div id="synthesis-container" class="output-block"></div>
+      </section>
+        </main>
+      </div>
+    </div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
